@@ -1,0 +1,7 @@
+metric,free_delivery,control,abs_lift,rel_lift_pct,ci_low,ci_high,p_value
+Pre-Launch Day Orders/User (Placebo W1-8),3.4076,3.4141,-0.0065,-0.19,-0.0648,0.0517,0.82568
+Post-Launch Day Orders/User (W9-16),3.4539,3.4213,0.0326,0.95,-0.026,0.0912,0.27517
+DiD Change in Day Orders/User (Post - Pre),0.0464,0.0072,0.0392,545.94,-0.0109,0.0893,0.12517
+"Post-Launch Day GMV/User (₹, W9-16)",1991.3397,1963.9444,27.3953,1.39,-7.6892,62.4798,0.12591
+"DiD Change in Day GMV/User (₹, Post - Pre)",29.5603,-8.9662,38.5265,-429.68,6.4933,70.5596,0.01841
+"Post-Launch Day Variable CM/User (₹, W9-16)",336.5496,331.5372,5.0124,1.51,-1.0687,11.0934,0.1062

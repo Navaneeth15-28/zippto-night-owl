@@ -1,0 +1,5 @@
+model,daily_mae,daily_rmse,daily_mape_pct,weekly_mape_pct
+Holt-Winters (Damped + DOW),15.49,20.27,3.12,0.31
+Seasonal Naive (period=7),19.36,27.33,3.91,2.38
+Holt-Winters (Add Trend + DOW),23.6,26.7,4.61,3.59
+OLS Trend + DOW Dummies,23.6,26.7,4.61,3.59

@@ -1,0 +1,45 @@
+{
+  "srm": {
+    "n_free_delivery": 21098,
+    "n_control": 20902,
+    "total_users": 42000,
+    "share_free_delivery_pct": 50.233,
+    "chi2": 0.9147,
+    "p_value": 0.3389,
+    "srm_detected": false
+  },
+  "city_balance": {
+    "chi2": 2.4062,
+    "p_value": 0.4925
+  },
+  "mwu_night_orders": {
+    "statistic": 222638186.5,
+    "p_value": 0.016047641520014845
+  },
+  "economics": {
+    "inc_orders_per_user": 0.09658,
+    "inc_var_cm_per_user": -12.4774,
+    "marginal_cm_per_inc_order": -129.2,
+    "breakeven_rel_lift_pct": 66.37,
+    "actual_rel_lift_pct": 14.85,
+    "total_fee_waived_fd_arm": 393850.0,
+    "rollout_42k_inc_orders_8w": 4056.2,
+    "rollout_42k_inc_var_cm_8w": -524050.24
+  },
+  "novelty": {
+    "slope_pct_pts_per_week": -4.258,
+    "intercept": 68.268,
+    "r_value": -0.9025,
+    "p_value": 0.0022,
+    "w9_10_pooled_rel_lift_pct": 31.9,
+    "w11_16_pooled_rel_lift_pct": 9.37,
+    "w13_16_pooled_rel_lift_pct": 7.46
+  },
+  "sutva_check": {
+    "pct_riders_serving_both_arms": 100.0,
+    "store_night_orders_vs_deliv_min_r": 0.0046,
+    "store_night_orders_vs_deliv_min_p": 0.8909,
+    "store_night_orders_vs_ontime_r": 0.0036,
+    "store_night_orders_vs_ontime_p": 0.9144
+  }
+}

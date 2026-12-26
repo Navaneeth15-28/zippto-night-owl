@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Streamlit secrets (never commit API keys!)
+.streamlit/secrets.toml
+
+# Jupyter / IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Keep data/cleaned/zippto.duckdb (34 MB) & report/Zippto_Night_Owl_Report.pdf committed
+# so Streamlit Community Cloud and public GitHub links work out-of-the-box.

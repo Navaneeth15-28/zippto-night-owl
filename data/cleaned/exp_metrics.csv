@@ -1,0 +1,17 @@
+metric,level,unit,free_delivery,control,abs_lift,rel_lift_pct,ci_low,ci_high,p_value,significant_5pct
+Night Conversion Rate (≥1 order),ITT (all users),proportion,0.215281,0.21175,0.003531,1.67,-0.004307,0.011369,0.3772794577213896,False
+"Night Repeat Rate (≥2 orders, ITT)",ITT (all users),proportion,0.189686,0.176299,0.013387,7.59,0.005993,0.020782,0.0003888785278938343,True
+Night Orders per Assigned User,ITT (all users),orders,0.746706,0.650129,0.096577,14.85,0.06696,0.126193,1.6609750493178342e-10,True
+Night GMV per Assigned User,ITT (all users),INR,355.085468,308.514068,46.5714,15.1,32.030561,61.112239,3.4732845146968095e-10,True
+Night Net GMV per Assigned User,ITT (all users),INR,345.480956,300.076489,45.404466,15.13,31.2223,59.586633,3.529784492785816e-10,True
+Night Variable CM per Assigned User,ITT (all users),INR,27.821053,40.29844,-12.477387,-30.96,-14.155448,-10.799325,5.50278393640362e-48,True
+Total (Night+Day) Orders per Assigned User,ITT (all users),orders,4.200635,4.071429,0.129207,3.17,0.063528,0.194885,0.00011548372926808859,True
+Total (Night+Day) Variable CM per Assigned User,ITT (all users),INR,364.370626,371.835655,-7.46503,-2.01,-13.772105,-1.157954,0.020352544308028533,True
+Night Orders per Converted User,Converted users,orders,3.468516,3.070267,0.398249,12.97,0.32914,0.467359,2.17114614430823e-29,True
+Night Repeat Rate (among converted),Converted users,proportion,0.88111,0.83258,0.048529,5.83,0.034053,0.063006,5.153593798879519e-11,True
+Night AOV (GMV / order),Per night order,INR,475.535941,474.542722,0.993219,0.21,-4.189164,6.175601,0.7071809123366546,False
+Night Discount / order,Per night order,INR,10.725105,10.973261,-0.248156,-2.26,-0.799685,0.303373,0.3778342147157196,False
+Night Delivery Fee / order,Per night order,INR,0.0,25.0,-25.0,0.0,-25.0,-25.0,1.0,False
+Night Variable CM / order,Per night order,INR,37.258384,61.985281,-24.726898,-39.89,-25.862696,-23.591099,0.0,True
+Night On-Time Rate,Per night order,proportion,0.803605,0.802561,0.001045,0.13,-0.008081,0.01017,0.8224665770068615,False
+Night Refunded GMV / order,Per night order,INR,12.862512,12.978311,-0.115799,-0.89,-1.80062,1.569021,0.8928373161413714,False

@@ -1,0 +1,166 @@
+{
+  "row_counts": {
+    "raw_orders": 340249,
+    "duplicates_removed_total": 3702,
+    "duplicates_exact_raw": 1133,
+    "duplicates_hidden_cross_format": 2569,
+    "after_dedup": 336547,
+    "test_orders_removed_unique": 900,
+    "test_orders_raw": 917,
+    "refunds_separated_unique": 10005,
+    "refunds_raw": 10128,
+    "cancelled_removed_unique": 8661,
+    "cancelled_raw": 8793,
+    "cleaned_delivered_all_16_weeks": 316981,
+    "cleaned_delivered_pre_launch": 143255,
+    "cleaned_delivered_since_launch": 173726,
+    "cleaned_delivered_night_since_launch": 29343,
+    "cleaned_delivered_day_since_launch": 144383
+  },
+  "utc_and_shifts": {
+    "raw_utc_rows": 102224,
+    "raw_utc_pct": 30.04,
+    "raw_day_to_night": 10206,
+    "raw_night_to_day": 7504,
+    "clean_all_day_to_night": 8835,
+    "clean_all_night_to_day": 6767,
+    "clean_post_launch_day_to_night": 8835,
+    "clean_post_launch_night_to_day": 3329,
+    "clean_post_launch_net_night_shift": 5506,
+    "launch_boundary_shifted_into_post": 171,
+    "launch_boundary_shifted_out_of_post": 0
+  },
+  "city_variants_raw": {
+    "Bengaluru": 80300,
+    "Mumbai": 72839,
+    "Gurugram": 42640,
+    "Hyderabad": 42111,
+    "Bombay": 15687,
+    "mumbai": 15577,
+    "bengaluru ": 11624,
+    "Bangalore": 11578,
+    "BLR": 11501,
+    "Gurgaon": 9228,
+    "gurugram": 9088,
+    "hyderabad ": 9041,
+    "Hyd": 9035
+  },
+  "city_variant_mapping": {
+    "Bengaluru": "Bengaluru",
+    "Mumbai": "Mumbai",
+    "Gurugram": "Gurugram",
+    "Hyderabad": "Hyderabad",
+    "Bombay": "Mumbai",
+    "mumbai": "Mumbai",
+    "bengaluru ": "Bengaluru",
+    "Bangalore": "Bengaluru",
+    "BLR": "Bengaluru",
+    "Gurgaon": "Gurugram",
+    "gurugram": "Gurugram",
+    "hyderabad ": "Hyderabad",
+    "Hyd": "Hyderabad"
+  },
+  "non_canonical_city_raw_rows": 102359,
+  "duplicate_breakdown": {
+    "total_extra": 3702,
+    "exact_raw_extra": 1133,
+    "hidden_cross_format_extra": 2569,
+    "conflict_extra": 0,
+    "by_status_and_test": {
+      "CANCELLED|is_test=False": 101,
+      "CANCELLED|is_test=True": 1,
+      "DELIVERED|is_test=False": 3461,
+      "DELIVERED|is_test=True": 16,
+      "REFUNDED|is_test=False": 123
+    },
+    "max_multiplicity": 2,
+    "utc_among_extra_dups": 1087
+  },
+  "refund_stats": {
+    "raw_refund_rows": 10128,
+    "unique_refund_rows": 10005,
+    "refund_dups_removed": 123,
+    "orphan_refunds": 0,
+    "over_refunds": 0,
+    "full_refunds_approx_100pct": 108,
+    "partial_refunds": 9897,
+    "total_refunded_gmv_unique": 3374553.45,
+    "total_refunded_gmv_if_not_deduped": 3414789.14
+  },
+  "date_range_ist": {
+    "cleaned_delivered_min": "2026-08-03 06:00:31",
+    "cleaned_delivered_max": "2026-11-22 23:59:33",
+    "raw_min_ist": "2026-08-03 06:00:31",
+    "raw_max_ist": "2026-11-23 05:03:47",
+    "calendar_days_since_launch": 56,
+    "night_enabled_stores": 16,
+    "total_store_nights": 896,
+    "zero_order_store_nights": 0,
+    "zero_order_store_nights_by_city": {}
+  },
+  "numeric_profile_cleaned_delivered": {
+    "gmv": {
+      "min": 53.51,
+      "p01": 177.44,
+      "median": 511.17,
+      "mean": 566.69,
+      "p99": 1472.09,
+      "max": 4088.4,
+      "nulls": 0
+    },
+    "discount": {
+      "min": 0.0,
+      "p01": 0.0,
+      "median": 0.0,
+      "mean": 11.7,
+      "p99": 75.0,
+      "max": 75.0,
+      "nulls": 0
+    },
+    "delivery_fee": {
+      "min": 0.0,
+      "p01": 0.0,
+      "median": 15.0,
+      "mean": 14.68,
+      "p99": 25.0,
+      "max": 25.0,
+      "nulls": 0
+    },
+    "promised_minutes": {
+      "min": 10.0,
+      "p01": 10.0,
+      "median": 10.0,
+      "mean": 10.46,
+      "p99": 15.0,
+      "max": 15.0,
+      "nulls": 0
+    },
+    "delivered_minutes": {
+      "min": 4.0,
+      "p01": 4.0,
+      "median": 9.0,
+      "mean": 9.44,
+      "p99": 18.0,
+      "max": 27.0,
+      "nulls": 0
+    }
+  },
+  "dimension_checks": {
+    "customers_rows": 42000,
+    "customers_dups": 0,
+    "customers_nulls": 0,
+    "customers_signup_min": "2025-06-30",
+    "customers_signup_max": "2026-08-03",
+    "stores_rows": 28,
+    "stores_night_enabled": 16,
+    "riders_rows": 240,
+    "experiment_rows": 42000,
+    "experiment_groups": {
+      "free_delivery": 21098,
+      "control": 20902
+    },
+    "experiment_assigned_dates": {
+      "2026-09-28": 42000
+    }
+  }
+}

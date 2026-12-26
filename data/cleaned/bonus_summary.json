@@ -1,0 +1,164 @@
+{
+  "halo_habit_effect": {
+    "n_night_adopters": 8968,
+    "n_non_night_users": 33032,
+    "itt_day_orders": [
+      {
+        "metric": "Pre-Launch Day Orders/User (Placebo W1-8)",
+        "free_delivery": 3.4076,
+        "control": 3.4141,
+        "abs_lift": -0.0065,
+        "rel_lift_pct": -0.19,
+        "ci_low": -0.0648,
+        "ci_high": 0.0517,
+        "p_value": 0.82568
+      },
+      {
+        "metric": "Post-Launch Day Orders/User (W9-16)",
+        "free_delivery": 3.4539,
+        "control": 3.4213,
+        "abs_lift": 0.0326,
+        "rel_lift_pct": 0.95,
+        "ci_low": -0.026,
+        "ci_high": 0.0912,
+        "p_value": 0.27517
+      },
+      {
+        "metric": "DiD Change in Day Orders/User (Post - Pre)",
+        "free_delivery": 0.0464,
+        "control": 0.0072,
+        "abs_lift": 0.0392,
+        "rel_lift_pct": 545.94,
+        "ci_low": -0.0109,
+        "ci_high": 0.0893,
+        "p_value": 0.12517
+      },
+      {
+        "metric": "Post-Launch Day GMV/User (\u20b9, W9-16)",
+        "free_delivery": 1991.3397,
+        "control": 1963.9444,
+        "abs_lift": 27.3953,
+        "rel_lift_pct": 1.39,
+        "ci_low": -7.6892,
+        "ci_high": 62.4798,
+        "p_value": 0.12591
+      },
+      {
+        "metric": "DiD Change in Day GMV/User (\u20b9, Post - Pre)",
+        "free_delivery": 29.5603,
+        "control": -8.9662,
+        "abs_lift": 38.5265,
+        "rel_lift_pct": -429.68,
+        "ci_low": 6.4933,
+        "ci_high": 70.5596,
+        "p_value": 0.01841
+      },
+      {
+        "metric": "Post-Launch Day Variable CM/User (\u20b9, W9-16)",
+        "free_delivery": 336.5496,
+        "control": 331.5372,
+        "abs_lift": 5.0124,
+        "rel_lift_pct": 1.51,
+        "ci_low": -1.0687,
+        "ci_high": 11.0934,
+        "p_value": 0.1062
+      }
+    ],
+    "unadjusted_did": {
+      "adopter_pre": 3.4539,
+      "adopter_post": 3.4391,
+      "non_adopter_pre": 3.3991,
+      "non_adopter_post": 3.4373,
+      "did_orders_per_user": -0.053,
+      "did_ci_low": -0.1141,
+      "did_ci_high": 0.0081,
+      "did_p_value": 0.08889780166648435,
+      "did_gmv_per_user": -31.69,
+      "did_gmv_p_value": 0.11023272689513776
+    },
+    "matched_did": {
+      "adopter_pre": 3.4539,
+      "adopter_post": 3.4391,
+      "non_adopter_pre": 3.4531,
+      "non_adopter_post": 3.4705,
+      "did_orders_per_user": -0.0323,
+      "did_se": 0.0284,
+      "did_ci_low": -0.0879,
+      "did_ci_high": 0.0234,
+      "did_p_value": 0.255892,
+      "matched_adopters_n": 8968
+    }
+  },
+  "forecast_4wk": {
+    "selected_model": "Holt-Winters (Damped + DOW)",
+    "backtest_w15_w16": [
+      {
+        "model": "Seasonal Naive (period=7)",
+        "daily_mae": 19.36,
+        "daily_rmse": 27.33,
+        "daily_mape_pct": 3.91,
+        "weekly_mape_pct": 2.38
+      },
+      {
+        "model": "Holt-Winters (Add Trend + DOW)",
+        "daily_mae": 23.6,
+        "daily_rmse": 26.7,
+        "daily_mape_pct": 4.61,
+        "weekly_mape_pct": 3.59
+      },
+      {
+        "model": "Holt-Winters (Damped + DOW)",
+        "daily_mae": 15.49,
+        "daily_rmse": 20.27,
+        "daily_mape_pct": 3.12,
+        "weekly_mape_pct": 0.31
+      },
+      {
+        "model": "OLS Trend + DOW Dummies",
+        "daily_mae": 23.6,
+        "daily_rmse": 26.7,
+        "daily_mape_pct": 4.61,
+        "weekly_mape_pct": 3.59
+      }
+    ],
+    "actual_w9_16_weekly_slope_orders_per_wk": -51.61,
+    "actual_w9_16_weekly_slope_p": 0.0091,
+    "daily_sigma": 22.53,
+    "avg_var_cm_per_night_order": 48.71,
+    "weekly_fixed_cost": 257600.0,
+    "total_4wk_forecast_orders": 14158,
+    "total_4wk_forecast_lo95": 13673,
+    "total_4wk_forecast_hi95": 14641,
+    "total_4wk_proj_full_cm": -340808.08,
+    "city_4wk_summary": [
+      {
+        "city": "Bengaluru",
+        "forecast_orders": 4754.0,
+        "proj_var_cm": 234826.09999999998,
+        "fixed_cost": 257600.0,
+        "proj_full_cm": -22773.9
+      },
+      {
+        "city": "Gurugram",
+        "forecast_orders": 2527.0,
+        "proj_var_cm": 120516.7,
+        "fixed_cost": 257600.0,
+        "proj_full_cm": -137083.3
+      },
+      {
+        "city": "Hyderabad",
+        "forecast_orders": 2389.0,
+        "proj_var_cm": 118652.57,
+        "fixed_cost": 257600.0,
+        "proj_full_cm": -138947.43
+      },
+      {
+        "city": "Mumbai",
+        "forecast_orders": 4404.0,
+        "proj_var_cm": 211418.85,
+        "fixed_cost": 257600.0,
+        "proj_full_cm": -46181.15
+      }
+    ]
+  }
+}

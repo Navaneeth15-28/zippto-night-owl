@@ -1,0 +1,5 @@
+covariate,free_delivery,control,diff,smd,p_value
+Signup Tenure (days pre-launch),253.6172,256.5688,-2.9516,-0.0255,0.0088
+Pre-Launch Active Rate (W1-8),0.8682,0.8577,0.0105,0.0306,0.0017
+Pre-Launch Orders / User (W1-8),3.4076,3.4141,-0.0065,-0.0021,0.8257
+"Pre-Launch GMV / User (₹, W1-8)",1961.7794,1972.9106,-11.1312,-0.0061,0.5337

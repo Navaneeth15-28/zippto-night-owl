@@ -1,0 +1,33 @@
+week_num,is_night_adopter,day_orders,orders_per_user,group
+1,0,14035,0.4248910147735529,Non-Night Users
+1,1,3896,0.4344335414808207,Night Adopters (≥1 night order)
+2,0,13947,0.422226931460402,Non-Night Users
+2,1,3894,0.4342105263157895,Night Adopters (≥1 night order)
+3,0,14037,0.4249515621215791,Non-Night Users
+3,1,3852,0.4295272078501338,Night Adopters (≥1 night order)
+4,0,14163,0.42876604504722693,Non-Night Users
+4,1,3830,0.42707404103479035,Night Adopters (≥1 night order)
+5,0,14119,0.42743400339065146,Non-Night Users
+5,1,3839,0.4280776092774309,Night Adopters (≥1 night order)
+6,0,13960,0.42262048922257206,Non-Night Users
+6,1,3853,0.4296387154326494,Night Adopters (≥1 night order)
+7,0,13840,0.41898764834100266,Non-Night Users
+7,1,3858,0.4301962533452275,Night Adopters (≥1 night order)
+8,0,14179,0.4292504238314362,Non-Night Users
+8,1,3953,0.4407894736842105,Night Adopters (≥1 night order)
+9,0,14172,0.42903850811334465,Non-Night Users
+9,1,3836,0.427743086529884,Night Adopters (≥1 night order)
+10,0,14289,0.4325805279728748,Non-Night Users
+10,1,3854,0.429750223015165,Night Adopters (≥1 night order)
+11,0,14334,0.43394284330346333,Non-Night Users
+11,1,3843,0.4285236396074933,Night Adopters (≥1 night order)
+12,0,14235,0.43094574957616855,Non-Night Users
+12,1,3862,0.4306422836752899,Night Adopters (≥1 night order)
+13,0,14079,0.42622305643012837,Non-Night Users
+13,1,3805,0.4242863514719001,Night Adopters (≥1 night order)
+14,0,14232,0.4308549285541293,Non-Night Users
+14,1,3925,0.43766726137377343,Night Adopters (≥1 night order)
+15,0,14082,0.4263138774521676,Non-Night Users
+15,1,3899,0.43476806422836756,Night Adopters (≥1 night order)
+16,0,14118,0.4274037297166384,Non-Night Users
+16,1,3818,0.425735950044603,Night Adopters (≥1 night order)

@@ -1,0 +1,5 @@
+city,n_t,n_c,t_conv_pct,c_conv_pct,conv_rel_lift_pct,t_orders_per_user,c_orders_per_user,orders_abs_lift,orders_rel_lift_pct,orders_ci_low,orders_ci_high,orders_p_value,t_var_cm_per_order,c_var_cm_per_order,t_var_cm_per_user,c_var_cm_per_user,var_cm_lift_per_user,var_cm_p_value
+Bengaluru,7255,7119,21.34,21.65,-1.43,0.7359,0.6646,0.0713,10.74,0.0208,0.1219,0.005675,38.37,61.83,28.24,41.09,-12.85,0.0
+Mumbai,6387,6254,22.2,21.07,5.35,0.7681,0.6503,0.1178,18.12,0.0636,0.172,2.1e-05,36.47,61.93,28.01,40.27,-12.26,0.0
+Gurugram,3729,3798,21.53,20.54,4.85,0.7654,0.628,0.1374,21.88,0.0665,0.2083,0.000146,36.49,61.08,27.93,38.35,-10.43,0.0
+Hyderabad,3727,3731,20.74,21.09,-1.67,0.7124,0.6449,0.0675,10.47,-0.0017,0.1367,0.055766,37.31,63.28,26.58,40.81,-14.23,0.0

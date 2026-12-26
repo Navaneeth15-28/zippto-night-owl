@@ -1,0 +1,7 @@
+period,group,orders,mean_fee,pct_zero_fee,fee_values
+Night (W9-16),free_delivery,15754,0.0,100.0,{'0.0': 15754}
+Night (W9-16),control,13589,25.0,0.0,{'25.0': 13589}
+Day (W9-16),free_delivery,72871,15.0,0.0,{'15.0': 72871}
+Day (W9-16),control,71512,15.0,0.0,{'15.0': 71512}
+Pre-Launch Day (W1-8),free_delivery,71893,15.0,0.0,{'15.0': 71893}
+Pre-Launch Day (W1-8),control,71362,15.0,0.0,{'15.0': 71362}
