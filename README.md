@@ -8,12 +8,12 @@ Projected annualized P&L swing: **−₹41.05 L/yr → +₹8.13 L to +₹14.71 L
 
 ---
 
-## Key Deliverables
-- **Report (PDF, Page 1 = strictly 1-page CFO Memo M6):** [`report/Zippto_Night_Owl_Report.pdf`](report/Zippto_Night_Owl_Report.pdf)
+## Live Submission Links
+- **Live Interactive Dashboard (Streamlit Cloud):** [https://zippto-night-owlgit-ivbngp6gbrizyapodz8ajg.streamlit.app/](https://zippto-night-owlgit-ivbngp6gbrizyapodz8ajg.streamlit.app/) *(works out-of-the-box, zero API key required)*
+- **Report PDF (Page 1 = strictly 1-page CFO Memo M6):** [`report/Zippto_Night_Owl_Report.pdf`](https://github.com/Navaneeth15-28/zippto-night-owl/blob/main/report/Zippto_Night_Owl_Report.pdf)
 - **Full Report (Markdown):** [`report/Zippto_Night_Owl_Report.md`](report/Zippto_Night_Owl_Report.md)
 - **Live Walkthrough Defense Notes:** [`report/walkthrough_notes.md`](report/walkthrough_notes.md)
 - **Data Quality Audit (M1):** [`report/phase1_dq_audit.md`](report/phase1_dq_audit.md)
-- **Interactive Dashboard (M5 + Bonus 3 "Ask the Data"):** [`dashboard/app.py`](dashboard/app.py)
 - **Pure DuckDB SQL Deliverables:** [`sql/unit_economics.sql`](sql/unit_economics.sql), [`sql/12_questions.sql`](sql/12_questions.sql)
 
 ## Repository Structure
@@ -75,7 +75,7 @@ streamlit run dashboard/app.py
 4. Click **Deploy!** — no secrets required. (*Optional:* add `OPENAI_API_KEY` in **App Settings → Secrets** to enable LLM-powered SQL generation in the **Ask the Data** tab; otherwise the deterministic NL→SQL DuckDB fallback works out-of-the-box.)
 
 ## Pre-Submission Public Links Checklist
-- [ ] GitHub repository is **Public**
-- [ ] Streamlit Community Cloud URL loads cleanly **without** requiring an API key
-- [ ] `report/Zippto_Night_Owl_Report.pdf` is committed and opens via direct GitHub link
-- [ ] All verification checks pass via `python src/verify_all.py`
+- [x] GitHub repository is **Public** (`https://github.com/Navaneeth15-28/zippto-night-owl`)
+- [x] Streamlit Community Cloud URL deployed **without** requiring an API key (`https://zippto-night-owlgit-ivbngp6gbrizyapodz8ajg.streamlit.app/`)
+- [x] `report/Zippto_Night_Owl_Report.pdf` is committed and opens via direct GitHub link
+- [x] All verification checks pass via `python src/verify_all.py` (30/30 passing)
