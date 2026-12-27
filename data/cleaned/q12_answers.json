@@ -26,25 +26,25 @@
     },
     {
       "Q#": "Q5",
-      "Question": "On-time % (delivered <= promised minutes) since launch",
+      "Question": "On-time % (delivered \u2264 promised minutes) since launch",
       "Exact_Answer": "Night: 80.31% | Day: 66.58%",
       "SQL_Query": "SELECT\n    CASE WHEN is_night THEN 'Night (00-04 IST)' ELSE 'Day (04-24 IST)' END AS period,\n    COUNT(*) AS orders,\n    SUM(CASE WHEN delivered_minutes <= promised_minutes THEN 1 ELSE 0 END) AS on_time_orders,\n    ROUND(100.0 * AVG(CASE WHEN delivered_minutes <= promised_minutes THEN 1.0 ELSE 0.0 END), 4) AS on_time_pct\nFROM orders_delivered\nWHERE is_since_launch\nGROUP BY 1, is_night\nORDER BY is_night DESC"
     },
     {
       "Q#": "Q6",
       "Question": "Contribution margin per order since launch (incl. 0-order store-nights)",
-      "Exact_Answer": "Night: \u20b9-21.52 (var: \u20b948.71, fixed: -\u20b970.23) | Day: \u20b997.17",
+      "Exact_Answer": "Night: \u2212\u20b921.52 (var: \u20b948.71, fixed: \u2212\u20b970.23) | Day: \u20b997.17",
       "SQL_Query": "WITH ord AS (\n    SELECT\n        is_night,\n        COUNT(*) AS orders,\n        SUM((gmv - discount) * (SELECT gross_margin_on_goods FROM cost_sheet) + delivery_fee) AS net_revenue,\n        SUM(rider_cost_per_order) AS rider_cost,\n        SUM((SELECT packaging_cost_per_order FROM cost_sheet)) AS packaging_cost\n    FROM v_orders_enriched\n    WHERE is_since_launch\n    GROUP BY is_night\n),\nfixed AS (\n    SELECT\n        TRUE AS is_night,\n        COUNT(*) AS total_store_nights,\n        SUM(fixed_cost_inr) AS fixed_night_store_cost\n    FROM store_nights\n)\nSELECT\n    CASE WHEN o.is_night THEN 'Night (00-04 IST)' ELSE 'Day (04-24 IST)' END AS period,\n    o.orders,\n    COALESCE(f.total_store_nights, 0) AS store_nights,\n    ROUND((o.net_revenue - o.rider_cost - o.packaging_cost) / o.orders, 4) AS var_cm_per_order,\n    ROUND(COALESCE(f.fixed_night_store_cost, 0.0) / o.orders, 4) AS fixed_cost_per_order,\n    ROUND((o.net_revenue - o.rider_cost - o.packaging_cost - COALESCE(f.fixed_night_store_cost, 0.0)) / o.orders, 4) AS contribution_margin_per_order\nFROM ord o\nLEFT JOIN fixed f ON o.is_night = f.is_night\nORDER BY o.is_night DESC"
     },
     {
       "Q#": "Q7",
       "Question": "City with the most negative contribution margin per night order",
-      "Exact_Answer": "Hyderabad (\u20b9-52.14/night order; total \u20b9-263,896.17)",
+      "Exact_Answer": "Hyderabad (\u2212\u20b952.14/night order; total \u2212\u20b9263,896.17)",
       "SQL_Query": "WITH ord AS (\n    SELECT\n        city,\n        COUNT(*) AS night_orders,\n        SUM((gmv - discount) * (SELECT gross_margin_on_goods FROM cost_sheet) + delivery_fee - rider_cost_per_order - (SELECT packaging_cost_per_order FROM cost_sheet)) AS var_cm\n    FROM v_orders_enriched\n    WHERE is_since_launch AND is_night\n    GROUP BY city\n),\nfixed AS (\n    SELECT\n        city,\n        SUM(fixed_cost_inr) AS fixed_cost\n    FROM store_nights\n    GROUP BY city\n)\nSELECT\n    o.city,\n    o.night_orders,\n    ROUND((o.var_cm - f.fixed_cost) / o.night_orders, 4) AS cm_per_night_order,\n    ROUND(o.var_cm - f.fixed_cost, 2) AS total_night_cm\nFROM ord o\nJOIN fixed f ON o.city = f.city\nORDER BY cm_per_night_order ASC"
     },
     {
       "Q#": "Q8",
-      "Question": "Night repeat rate (% of night customers with >=2 night orders)",
+      "Question": "Night repeat rate (% of night customers with \u2265 2 night orders)",
       "Exact_Answer": "85.72% (7,687 / 8,968)",
       "SQL_Query": "WITH cust_night AS (\n    SELECT\n        customer_id,\n        COUNT(*) AS night_orders\n    FROM orders_delivered\n    WHERE is_since_launch AND is_night\n    GROUP BY customer_id\n)\nSELECT\n    COUNT(*) AS night_customers,\n    SUM(CASE WHEN night_orders >= 2 THEN 1 ELSE 0 END) AS repeat_night_customers,\n    ROUND(100.0 * SUM(CASE WHEN night_orders >= 2 THEN 1 ELSE 0 END) / COUNT(*), 4) AS night_repeat_rate_pct\nFROM cust_night"
     },

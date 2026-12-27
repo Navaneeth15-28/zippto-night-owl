@@ -145,7 +145,8 @@ def fig3_novelty_decay() -> None:
     ax.fill_between(x, wk["rel_ci_low_pct"], wk["rel_ci_high_pct"], color=INDIGO, alpha=0.14, label="95% Confidence Interval")
     ax.plot(x, wk["rel_lift_pct"], color=INDIGO, linewidth=2.6, marker="o", markersize=7, label="Weekly relative lift (orders/user)")
     for xi, yi in zip(x, wk["rel_lift_pct"]):
-        ax.text(xi, yi + 3.2, f"{yi:+.1f}%", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=INDIGO)
+        lbl = f"{yi:+.2f}%" if abs(yi) < 0.1 else f"{yi:+.1f}%"
+        ax.text(xi, yi + 3.2, lbl, ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=INDIGO)
     ax.axhline(0, color=SLATE, linewidth=0.9)
     ax.axhline(be_lift, color=ROSE, linestyle="--", linewidth=1.8, label=f"Break-even lift required (+{be_lift:.1f}%)")
     ax.axhline(es["economics"]["actual_rel_lift_pct"], color=AMBER, linestyle=":", linewidth=1.6, label=f"8-wk pooled lift (+{es['economics']['actual_rel_lift_pct']:.2f}%)")
@@ -214,7 +215,7 @@ def fig5_halo_did() -> None:
     ax.set_xlabel("Week")
     ax.set_ylabel("Day orders per user")
     ax.set_title("DiD: Night Adopters vs. Non-Night Users", fontsize=10, fontweight="bold", color=SLATE)
-    ax.legend(frameon=False, fontsize=7.6, loc="lower center")
+    ax.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=0.92, fontsize=7.6, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.28))
     ax.set_ylim(0.32, 0.50)
 
     ax2 = axes[1]
@@ -225,11 +226,10 @@ def fig5_halo_did() -> None:
     ax2.set_xlabel("Week")
     ax2.set_ylabel("Day orders per user")
     ax2.set_title("Causal ITT: Free Delivery vs. Control (Day)", fontsize=10, fontweight="bold", color=SLATE)
-    ax2.legend(frameon=False, fontsize=7.8, loc="lower center")
+    ax2.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=0.92, fontsize=7.8, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.28))
     ax2.set_ylim(0.32, 0.50)
 
-    fig.suptitle("Bonus 1 — Halo / Habit Effect Test (Day Orders, Weeks 1–16)", fontsize=11.5, fontweight="bold", color="#0F172A", y=1.02)
-    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.22)
     fig.savefig(FIG_DIR / "fig5_halo_did.png")
     plt.close(fig)
 

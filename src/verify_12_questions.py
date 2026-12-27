@@ -154,18 +154,20 @@ def main() -> None:
     )
     q7_str = (
         f"{sql_results['Q7'].iloc[0]['city']} "
-        f"(₹{float(sql_results['Q7'].iloc[0]['cm_per_night_order']):,.2f}/night order; "
-        f"total ₹{float(sql_results['Q7'].iloc[0]['total_night_cm']):,.2f})"
+        f"(−₹{abs(float(sql_results['Q7'].iloc[0]['cm_per_night_order'])):,.2f}/night order; "
+        f"total −₹{abs(float(sql_results['Q7'].iloc[0]['total_night_cm'])):,.2f})"
     )
+    def _rs(v: float) -> str:
+        return f"−₹{abs(v):,.2f}" if v < 0 else f"₹{v:,.2f}"
     answers = [
         ("Q1", "Delivered orders after cleaning (all 16 weeks)", f"{q1_sql:,} orders"),
         ("Q2", "Net GMV (GMV minus refunds) by city since launch, ranked", q2_str),
         ("Q3", "Share of orders since launch that are night orders (%)", f"{q3_pd:.2f}% ({len(post_n):,} / {len(post):,})"),
-        ("Q4", "Average order value (GMV) of night and day orders since launch", f"Night: ₹{q4_n_pd:,.2f} | Day: ₹{q4_d_pd:,.2f}"),
-        ("Q5", "On-time % (delivered <= promised minutes) since launch", f"Night: {q5_n_pd:.2f}% | Day: {q5_d_pd:.2f}%"),
-        ("Q6", "Contribution margin per order since launch (incl. 0-order store-nights)", f"Night: ₹{q6_n_pd:,.2f} (var: ₹{float(q6_df.loc['Night (00-04 IST)', 'var_cm_per_order']):,.2f}, fixed: -₹{float(q6_df.loc['Night (00-04 IST)', 'fixed_cost_per_order']):,.2f}) | Day: ₹{q6_d_pd:,.2f}"),
+        ("Q4", "Average order value (GMV) of night and day orders since launch", f"Night: {_rs(q4_n_pd)} | Day: {_rs(q4_d_pd)}"),
+        ("Q5", "On-time % (delivered ≤ promised minutes) since launch", f"Night: {q5_n_pd:.2f}% | Day: {q5_d_pd:.2f}%"),
+        ("Q6", "Contribution margin per order since launch (incl. 0-order store-nights)", f"Night: {_rs(q6_n_pd)} (var: {_rs(float(q6_df.loc['Night (00-04 IST)', 'var_cm_per_order']))}, fixed: −₹{float(q6_df.loc['Night (00-04 IST)', 'fixed_cost_per_order']):,.2f}) | Day: {_rs(q6_d_pd)}"),
         ("Q7", "City with the most negative contribution margin per night order", q7_str),
-        ("Q8", "Night repeat rate (% of night customers with >=2 night orders)", f"{q8_pd:.2f}% ({int((nc >= 2).sum()):,} / {len(nc):,})"),
+        ("Q8", "Night repeat rate (% of night customers with ≥ 2 night orders)", f"{q8_pd:.2f}% ({int((nc >= 2).sum()):,} / {len(nc):,})"),
         ("Q9", "Refund rate (refunded GMV as % of GMV) since launch", f"Night: {q9_n_pd:.2f}% | Day: {q9_d_pd:.2f}%"),
         ("Q10", "Number of duplicate order rows removed", f"{q10_sql:,} (1,133 exact raw + 2,569 hidden cross-format)"),
         ("Q11", "Number of raw rows with timestamps stamped in UTC", f"{q11_sql:,} ({100.0 * q11_sql / dq['row_counts']['raw_orders']:.2f}% of raw rows)"),

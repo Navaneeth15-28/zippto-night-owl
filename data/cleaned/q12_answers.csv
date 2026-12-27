@@ -25,7 +25,7 @@ FROM orders_delivered
 WHERE is_since_launch
 GROUP BY 1, is_night
 ORDER BY is_night DESC"
-Q5,On-time % (delivered <= promised minutes) since launch,Night: 80.31% | Day: 66.58%,"SELECT
+Q5,On-time % (delivered ≤ promised minutes) since launch,Night: 80.31% | Day: 66.58%,"SELECT
     CASE WHEN is_night THEN 'Night (00-04 IST)' ELSE 'Day (04-24 IST)' END AS period,
     COUNT(*) AS orders,
     SUM(CASE WHEN delivered_minutes <= promised_minutes THEN 1 ELSE 0 END) AS on_time_orders,
@@ -34,7 +34,7 @@ FROM orders_delivered
 WHERE is_since_launch
 GROUP BY 1, is_night
 ORDER BY is_night DESC"
-Q6,Contribution margin per order since launch (incl. 0-order store-nights),"Night: ₹-21.52 (var: ₹48.71, fixed: -₹70.23) | Day: ₹97.17","WITH ord AS (
+Q6,Contribution margin per order since launch (incl. 0-order store-nights),"Night: −₹21.52 (var: ₹48.71, fixed: −₹70.23) | Day: ₹97.17","WITH ord AS (
     SELECT
         is_night,
         COUNT(*) AS orders,
@@ -62,7 +62,7 @@ SELECT
 FROM ord o
 LEFT JOIN fixed f ON o.is_night = f.is_night
 ORDER BY o.is_night DESC"
-Q7,City with the most negative contribution margin per night order,"Hyderabad (₹-52.14/night order; total ₹-263,896.17)","WITH ord AS (
+Q7,City with the most negative contribution margin per night order,"Hyderabad (−₹52.14/night order; total −₹263,896.17)","WITH ord AS (
     SELECT
         city,
         COUNT(*) AS night_orders,
@@ -86,7 +86,7 @@ SELECT
 FROM ord o
 JOIN fixed f ON o.city = f.city
 ORDER BY cm_per_night_order ASC"
-Q8,Night repeat rate (% of night customers with >=2 night orders),"85.72% (7,687 / 8,968)","WITH cust_night AS (
+Q8,Night repeat rate (% of night customers with ≥ 2 night orders),"85.72% (7,687 / 8,968)","WITH cust_night AS (
     SELECT
         customer_id,
         COUNT(*) AS night_orders

@@ -35,8 +35,8 @@ Concise, number-exact talking points for the 3 expected live Q&A questions.
    - Computed from a dedicated **`store_nights` calendar spine** (`16 night_enabled stores × 56 exact nights [2026-09-28 to 2026-11-22] = 896 store-nights × ₹2,300 = ₹20,60,800`).
    - Why a spine with `LEFT JOIN`? So **zero-order store-nights would STILL be charged ₹2,300** rather than silently disappearing under an `INNER JOIN` on orders. Here we empirically verified **0 zero-order store-nights** (min = 10, max = 66 orders/store-night).
    - Also note the trap I caught: raw `orders.csv` max IST timestamp is `2026-11-23 05:03:47` (a refund row). Anchoring to `orders_delivered` (`2026-11-22 23:59:33`) gives **56 nights**, not 57 (which would wrongly add ₹36,800!).
-10. **(=) Fully Loaded Night CM per order:** **`-₹21.52`** (total **`-₹631,513.43`** over 8 weeks).
-11. **Refund sensitivity check:** Standard `cost_sheet.json` formula doesn't deduct refunds; under 22% margin loss on refunds it's **`-₹24.36/ord`**, and under 100% cash loss it's **`-₹34.44/ord`**. Even more reason not to subsidize low-density cities!
+10. **(=) Fully Loaded Night CM per order:** **`−₹21.52`** (total **`−₹631,513.43`** over 8 weeks).
+11. **Refund sensitivity check:** Standard `cost_sheet.json` formula doesn't deduct refunds; under 22% margin loss on refunds it's **`−₹24.36/ord`**, and under 100% cash loss it's **`−₹34.44/ord`**. Even more reason not to subsidize low-density cities!
 
 ---
 

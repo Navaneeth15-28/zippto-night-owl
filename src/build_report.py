@@ -54,7 +54,7 @@ def register_fonts() -> tuple[str, str]:
 
 
 def fmt_rs(v: float, compact: bool = False) -> str:
-    sign = "-" if v < 0 else ""
+    sign = "−" if v < 0 else ""
     av = abs(v)
     if compact:
         if av >= 1e7:
@@ -197,6 +197,9 @@ def build_pdf(D: dict, pdf_path: Path) -> None:
     pivB_ann = float(sc.iloc[5]["full_cm_annualized"])
     swing_A = pivA_ann - sq_ann
     swing_B = pivB_ann - sq_ann
+    promo_qtr_vs_sq = (float(sc.iloc[2]["full_cm_8w"]) - float(sc.iloc[0]["full_cm_8w"])) * (13.0 / 8.0)
+    promo_qtr_vs_fd100 = (float(sc.iloc[2]["full_cm_8w"]) - float(sc.iloc[1]["full_cm_8w"])) * (13.0 / 8.0)
+    fc_ann_run_rate = float(fc["total_4wk_proj_full_cm"]) * 13.0
 
     story = []
 
@@ -320,9 +323,9 @@ def build_pdf(D: dict, pdf_path: Path) -> None:
     story.append(Spacer(1, 3))
     story.append(Paragraph(
         f"<i>City P&amp;L at ₹25 fee (even under pessimistic 100% control-rate lower bound): "
-        f"Bengaluru <b>{fmt_rs(float(scen_city.loc['Bengaluru','ctrl100_full_cm_8w']), True)}/8w</b> ({scen_city.loc['Bengaluru','orders_per_sn_ctrl100']:.1f} vs 37.2 BE) · "
-        f"Mumbai <b>{fmt_rs(float(scen_city.loc['Mumbai','ctrl100_full_cm_8w']), True)}/8w</b> ({scen_city.loc['Mumbai','orders_per_sn_ctrl100']:.1f} vs 37.1 BE; "
-        f"<b>+{fmt_rs(float(scen_city.loc['Mumbai','ss_fee25_full_cm_8w']), True)}/8w</b> at W16 steady-state) · "
+        f"Bengaluru <b>+₹{float(scen_city.loc['Bengaluru','ctrl100_full_cm_8w'])/1e5:.2f} L/8w</b> ({scen_city.loc['Bengaluru','orders_per_sn_ctrl100']:.1f} vs 37.2 BE) · "
+        f"Mumbai <b>−₹{abs(float(scen_city.loc['Mumbai','ctrl100_full_cm_8w']))/1e5:.2f} L/8w</b> ({scen_city.loc['Mumbai','orders_per_sn_ctrl100']:.1f} vs 37.1 BE; "
+        f"<b>+₹{float(scen_city.loc['Mumbai','ss_fee25_full_cm_8w'])/1e5:.2f} L/8w</b> at W16 steady-state) · "
         f"Gurugram {fmt_rs(float(scen_city.loc['Gurugram','ctrl100_full_cm_8w']), True)}/8w · Hyderabad {fmt_rs(float(scen_city.loc['Hyderabad','ctrl100_full_cm_8w']), True)}/8w.</i>",
         st_small,
     ))
@@ -338,10 +341,12 @@ def build_pdf(D: dict, pdf_path: Path) -> None:
     story.append(make_table(risk_rows, [W * 0.23, W * 0.30, W * 0.47], font_reg, font_bold, header_bg="#334155", font_size=6.4))
     story.append(Spacer(1, 5))
     story.append(Paragraph(
-        "<b>Immediate Next Steps (Days 1–30):</b> "
-        "<b>(Day 1)</b> Revert all users to ₹25 night delivery fee (stops ₹4.9L/qtr incremental promo burn vs. 100% rollout). "
-        "<b>(Day 7)</b> Pause 8 stores in Gurugram &amp; Hyderabad; shift fixed staff to peak daytime/late-evening slots (on-time SLA is only 66.6% during day!). "
-        "<b>(Day 14–30)</b> Monitor Bengaluru (4) &amp; Mumbai (pilot 3-store hub) weekly against <b>≥38 orders/store-night</b>, <b>≥₹475 AOV</b>, <b>≥75% SLA</b>, and <b>≤2.5% refund rate</b>.",
+        f"<b>Immediate Next Steps (Days 1–30):</b> "
+        f"<b>(Day 1)</b> Revert all users to ₹25 night delivery fee (saves <b>{fmt_rs(promo_qtr_vs_sq, True)}/qtr</b> vs. status quo and <b>{fmt_rs(promo_qtr_vs_fd100, True)}/qtr</b> vs. 100% rollout). "
+        f"<b>(Day 7)</b> Pause 8 stores in Gurugram &amp; Hyderabad; shift fixed staff to peak daytime/late-evening slots "
+        f"(on-time SLA is 66.6% during day). "
+        f"<b>(Days 14–30)</b> Monitor Bengaluru (4) &amp; Mumbai (pilot 3-store hub) weekly against <b>≥38 orders/store-night</b>, "
+        f"<b>≥₹475 AOV</b>, <b>≥75% SLA</b>, and <b>≤2.5% refund rate</b>.",
         st_memo_b,
     ))
 
@@ -361,12 +366,18 @@ def build_pdf(D: dict, pdf_path: Path) -> None:
     ))
     dq_rows = [["Issue", "Rows Affected", "Before", "After", "Fix & Key Detail"]]
     for _, r in D["dq_table"].iterrows():
+        clean_notes = (
+            str(r["Notes"])
+            .replace("{'DELIVERED': 870, 'CANCELLED': 30}", "870 delivered, 30 cancelled")
+            .replace(">=", "≥")
+            .replace("->", "→")
+        )
         dq_rows.append([
             r["Issue"],
             f"{int(r['Raw_Rows_Affected']):,}",
             f"{int(r['Rows_Before']):,}",
             f"{int(r['Rows_After']):,}",
-            f"{r['Fix_Applied']} — {r['Notes']}",
+            f"{r['Fix_Applied']} — {clean_notes}",
         ])
     story.append(make_table(dq_rows, [W * 0.22, W * 0.095, W * 0.085, W * 0.085, W * 0.515], font_reg, font_bold, font_size=5.8, right_cols={1, 2, 3}))
     story.append(Spacer(1, 5))
@@ -506,7 +517,7 @@ def build_pdf(D: dict, pdf_path: Path) -> None:
         f"<b>Winner: {fc['selected_model']}</b> (0.31% weekly MAPE). Weekly actuals slope downward at "
         f"<b>{fc['actual_w9_16_weekly_slope_orders_per_wk']:.1f} orders/wk (p={fc['actual_w9_16_weekly_slope_p']:.4f})</b> due to novelty decay, leveling out around 3,536–3,544 orders/week. "
         f"Status-quo W17–W20 projection: <b>{fc['total_4wk_forecast_orders']:,} orders</b> (95% PI: {fc['total_4wk_forecast_lo95']:,}–{fc['total_4wk_forecast_hi95']:,}), "
-        f"burning <b>{fmt_rs(fc['total_4wk_proj_full_cm'], True)}</b> over 4 weeks (−₹4.43M/yr run-rate). City-level HW Damped forecasts reconcile within 0.6% (14,074 vs. 14,158).",
+        f"burning <b>{fmt_rs(fc['total_4wk_proj_full_cm'], True)}</b> over 4 weeks (<b>{fmt_rs(fc_ann_run_rate, True)}/yr run-rate</b>). City-level HW Damped forecasts reconcile within 0.6% (14,074 vs. 14,158).",
         ParagraphStyle("fb", fontName=font_reg, fontSize=7.2, textColor=colors.HexColor("#1E293B"), leading=9.8, spaceAfter=3),
     ))
 
@@ -579,7 +590,8 @@ def build_markdown_report(D: dict, md_path: Path) -> None:
     ]
     for _, r in sc.iterrows():
         cm_ord = fmt_rs(float(r["cm_per_order"])) if r["orders_8w"] > 0 else "—"
-        lines.append(f"| {r['scenario']} | {int(r['night_stores'])} | {int(r['orders_8w']):,} | {fmt_rs(float(r['full_cm_8w']), True)} | {fmt_rs(float(r['full_cm_annualized']), True)} | {cm_ord} |")
+        safe_scen = str(r["scenario"]).replace(" | ", " — ")
+        lines.append(f"| {safe_scen} | {int(r['night_stores'])} | {int(r['orders_8w']):,} | {fmt_rs(float(r['full_cm_8w']), True)} | {fmt_rs(float(r['full_cm_annualized']), True)} | {cm_ord} |")
 
     lines.extend([
         "",
@@ -621,7 +633,8 @@ def build_markdown_report(D: dict, md_path: Path) -> None:
         "|---|---|---|",
     ])
     for _, r in D["q12"].iterrows():
-        lines.append(f"| {r['Q#']} | {r['Question']} | {r['Exact_Answer']} |")
+        safe_ans = str(r["Exact_Answer"]).replace(" | ", " · ")
+        lines.append(f"| {r['Q#']} | {r['Question']} | {safe_ans} |")
 
     lines.extend([
         "",
